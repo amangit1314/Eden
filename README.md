@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Eden
 
-## Getting Started
+Eden is a modern Next.js landing page for an AI-powered system design diagram product. The current app showcases a polished marketing page built with Tailwind CSS and React, describing a product that generates architecture diagrams from natural language prompts or GitHub repositories.
 
-First, run the development server:
+> Note: The current repository includes a landing page and UI scaffolding. The dashboard route and Prisma backend are present as work-in-progress scaffolding, but the core experience today is the styled Next.js landing page.
+
+## What this project does
+
+- Renders a responsive landing page for an AI system design product called **Eden**
+- Uses animated UI components for hero, demo, features, and call-to-action sections
+- Demonstrates a design system with reusable components such as `FeatureCard`, `CodeExample`, and `DiagramPreview`
+- Includes a partially scaffolded dashboard route under `src/app/(routes)/dashboard/page.tsx` (currently commented out)
+- Includes Prisma configuration in `prisma/schema.prisma` for future database support
+
+## Tech stack
+
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Prisma 6 (configured, but no models defined yet)
+- Lucide React icons
+- `next/font` for font optimization
+
+## Project structure
+
+- `src/app/page.tsx` — landing page entry
+- `src/components/landingPage/` — landing page feature components
+- `src/app/layout.tsx` — root layout and metadata
+- `prisma/schema.prisma` — Prisma datasource configuration
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open the app in your browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Available scripts
 
-## Learn More
+- `npm run dev` — start Next.js in development mode
+- `npm run build` — build the production app
+- `npm run start` — run the production build locally
+- `npm run lint` — run ESLint checks
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `prisma/schema.prisma` is configured with PostgreSQL support, but it currently contains no models.
+- If you plan to enable database functionality, add your data models to `prisma/schema.prisma` and set `DATABASE_URL` in your environment.
+- The dashboard page at `src/app/(routes)/dashboard/page.tsx` is currently a commented scaffold for a future admin/dashboard interface.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Customize
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Update the hero and feature content in `src/components/landingPage/LandingPage.tsx`
+- Add new diagram visuals in `src/components/landingPage/DiagramPreview.tsx`
+- Extend the dashboard experience by uncommenting and completing `src/app/(routes)/dashboard/page.tsx`
